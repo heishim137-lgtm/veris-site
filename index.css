@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-veris-bg font-body text-white antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #b8ff36;
+    color: #090b10;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b8ff36;
+    outline-offset: 3px;
+  }
+}
+
+/* Respect the user's reduced-motion setting across CSS animations and transitions. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
